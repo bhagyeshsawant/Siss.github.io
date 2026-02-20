@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Sister 💙</title>
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#cfe9ff,#e6d6ff);
+color:#333;
+overflow-x:hidden;
+text-align:center;
+}
+.glass{
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+width:90%;
+max-width:400px;
+margin:100px auto;
+box-shadow:0 8px 30px rgba(0,0,0,0.2);
+}
+input{
+padding:10px;
+margin:10px;
+border-radius:10px;
+border:none;
+width:80%;
+}
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#6da8ff;
+color:white;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+button:hover{background:#4d8cff;}
+.hidden{display:none;}
+.hero{
+padding:50px 20px;
+}
+.cake{
+font-size:60px;
+animation:flicker 1s infinite alternate;
+}
+@keyframes flicker{
+from{opacity:0.8;}
+to{opacity:1;}
+}
+.balloon{
+position:absolute;
+font-size:30px;
+animation:float 6s infinite linear;
+}
+@keyframes float{
+0%{bottom:-50px;}
+100%{bottom:100%;}
+}
+.cat{
+position:absolute;
+font-size:40px;
+cursor:pointer;
+}
+#noBtn{position:relative;}
+</style>
+</head>
+<body>
+
+<div id="login" class="glass">
+<h2>Unlock My Forever Sister 💙</h2>
+<input type="password" id="pass" placeholder="Password">
+<input type="text" id="key" placeholder="Secret Key">
+<br>
+<button onclick="checkLogin()">Unlock</button>
+<p id="error"></p>
+</div>
+
+<div id="main" class="hidden">
+<div class="hero">
+<h1>Happy Birthday My Forever Sister 💙</h1>
+<p>Not by blood, but by heart. You are my everything.</p>
+<div class="cake">🎂🕯️🕯️🕯️</div>
+</div>
+
+<h3>Are you the best sister in the universe?</h3>
+<button onclick="celebrate()">YES 💙</button>
+<button id="noBtn" onmouseover="moveNo()">NO 🙄</button>
+
+<div id="celebrationMsg"></div>
+</div>
+
+<script>
+let attempts=0;
+
+function checkLogin(){
+let pass=document.getElementById("pass").value;
+let key=document.getElementById("key").value;
+
+if(pass==="SISS" && key==="QT"){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("main").classList.remove("hidden");
+startDecor();
+}else{
+attempts++;
+document.getElementById("error").innerText="Only my forever sister knows the magic words 💙";
+if(attempts>=3){
+document.getElementById("error").innerText="This surprise belongs only to my Queen 👑";
+}
+}
+}
+
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+
+function celebrate(){
+document.getElementById("celebrationMsg").innerHTML="<h2>🎉 You are my always 💙</h2>";
+for(let i=0;i<10;i++){
+let balloon=document.createElement("div");
+balloon.className="balloon";
+balloon.innerHTML="🎈";
+balloon.style.left=Math.random()*100+"%";
+balloon.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(balloon);
+}
+}
+
+function startDecor(){
+for(let i=0;i<5;i++){
+let cat=document.createElement("div");
+cat.className="cat";
+cat.innerHTML="🐱";
+cat.style.top=Math.random()*80+"%";
+cat.style.left=Math.random()*90+"%";
+cat.onclick=function(){
+let audio=new Audio("https://www.soundjay.com/cat/sounds/cat-meow-2.mp3");
+audio.play();
+};
+document.body.appendChild(cat);
+}
+}
+</script>
+
+</body>
+</html>
